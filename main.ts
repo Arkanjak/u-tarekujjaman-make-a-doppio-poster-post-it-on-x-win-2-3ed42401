@@ -192,16 +192,16 @@ const png = Buffer.concat([
   chunk("IEND", new Uint8Array(0)),
 ]);
 
-const outPath = path.join(import.meta.dirname, "poster.png");
-fs.writeFileSync(outPath, png);
-const envDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (envDir) {
-  fs.mkdirSync(envDir, { recursive: true });
-  fs.copyFileSync(outPath, path.join(envDir, "poster.png"));
-}
-if (envDir) {
-  try {
-    fs.copyFileSync(path.join(import.meta.dirname, "POST.json"), path.join(envDir, "POST.json"));
-  } catch {}
-}
-console.log(`poster.png ${W}x${H} ${png.length} bytes -> ${outPath}`);
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const entryPosterPath = path.join(import.meta.dirname, "poster.png");
+try {
+  fs.writeFileSync(entryPosterPath, png);
+} catch {}
+try {
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(path.join(outputDir, "poster.png"), png);
+} catch {}
+try {
+  fs.copyFileSync(path.join(process.env.MAKEFUN_BOT_DIR ?? import.meta.dirname, "POST.json"), path.join(outputDir, "POST.json"));
+} catch {}
+console.log(`poster.png ${W}x${H} ${png.length} bytes -> ${path.join(outputDir, "poster.png")}`);
