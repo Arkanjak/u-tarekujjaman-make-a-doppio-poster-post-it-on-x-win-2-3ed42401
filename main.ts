@@ -199,4 +199,9 @@ if (envDir) {
   fs.mkdirSync(envDir, { recursive: true });
   fs.copyFileSync(outPath, path.join(envDir, "poster.png"));
 }
+if (envDir) {
+  try {
+    fs.copyFileSync(path.join(import.meta.dirname, "POST.json"), path.join(envDir, "POST.json"));
+  } catch {}
+}
 console.log(`poster.png ${W}x${H} ${png.length} bytes -> ${outPath}`);
